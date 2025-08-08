@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>LMS</title>
+</head>
+
+<body class="LMS-body">
+
+  <button id="resetBtn" class="reset-btn">Reset Score</button>
+
+  <div class="points">Your Score: <span id="points">0</span></div>
+
+  <h2 class="wo">This section motivates the user to complete his sessions</h2>
+  <hr>
+
+  <h4 class="video-title">Covalent bonds in chemistry</h4>
+  <video id="learningVideo" controls>
+    <source src="invideo-ai-1080 لن تنسى الروابط التساهمية بعد هذا الشرح! 2025-08-07.mp4" type="video/mp4">
+  </video>
+
+  <hr>
+
+  <h4 class="video-title">Quantum Physics in 1 Minute</h4>
+  <video id="learningVideo2" controls>
+    <source src="invideo-ai-1080 Quantum Physics in 1 Minute.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    const videos = [
+      { id: 'learningVideo', key: 'video1Watched' },
+      { id: 'learningVideo2', key: 'video2Watched' }
+    ];
+
+    let points = parseInt(localStorage.getItem('userPoints')) || 0;
+    const pointsDisplay = document.getElementById('points');
+    const badge = document.getElementById('badge');
+    const resetBtn = document.getElementById('resetBtn');
+
+    pointsDisplay.textContent = points;
+
+    videos.forEach(videoObj => {
+      const video = document.getElementById(videoObj.id);
+
+      video.addEventListener('ended', () => {
+        const alreadyWatched = localStorage.getItem(videoObj.key) === 'true';
+
+        if (!alreadyWatched) {
+          alert("Congratulations! You earned a badge and 10 points!");
+          points += 10;
+          localStorage.setItem('userPoints', points);
+          localStorage.setItem(videoObj.key, 'true');
+          pointsDisplay.textContent = points;
+          badge.style.display = 'block';
+        } else {
+          alert("You already watched this video and got the badge.");
+        }
+      });
+    });
+
+
+    resetBtn.addEventListener('click', () => {
+      localStorage.setItem('userPoints', '0');
+      videos.forEach(videoObj => localStorage.removeItem(videoObj.key));
+      points = 0;
+      pointsDisplay.textContent = points;
+      badge.style.display = 'none';
+    });
+  </script>
+
+</body>
+
+</html>
